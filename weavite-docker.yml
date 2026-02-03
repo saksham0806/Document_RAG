@@ -1,0 +1,18 @@
+services:
+  weaviate:
+    image: cr.weaviate.io/semitechnologies/weaviate:latest # Use the latest stable version
+    ports:
+      - 8080:8080
+      - 50051:50051 # gRPC port, used by the latest Python client
+    volumes:
+      - weaviate_data:/var/lib/pdf_rag
+    restart: on-failure:0
+    environment:
+      # --- General Settings ---
+      QUERY_DEFAULTS_LIMIT: 25
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: 'true'
+      PERSISTENCE_DATA_PATH: '/var/lib/pdf_rag'
+      CLUSTER_HOSTNAME: 'node1'
+      
+volumes:
+  weaviate_data:
